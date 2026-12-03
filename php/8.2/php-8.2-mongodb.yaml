@@ -1,6 +1,6 @@
 package:
   name: php-8.2-mongodb
-  version: "2.5.9"
+  version: "2.5.10"
   epoch: 100 # Start epoch at 100 to have higher priority than wolfi/os
   description: "PHP ${{vars.phpMM}} MongoDB driver"
   copyright:
@@ -39,7 +39,7 @@ pipeline:
     with:
       repository: https://github.com/mongodb/mongo-php-driver
       tag: ${{package.version}}
-      expected-commit: 5de160010609b7135c17fde7350d4903a6b2aa67
+      expected-commit: be688b63c298c0e58b92675b3bf77748dd6b349a
 
   - runs: git submodule update --init
 
