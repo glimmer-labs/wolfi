@@ -1,6 +1,6 @@
 package:
   name: frankenphp-8.6
-  version: "1.14.0"
+  version: "1.14.1"
   epoch: 0
   description: "The Modern PHP App Server, written in Go"
   copyright:
@@ -36,7 +36,7 @@ pipeline:
     with:
       repository: https://github.com/php/frankenphp
       tag: "v${{package.version}}"
-      expected-commit: 7245e2fd83362c0f90f20c2d83490bbac628b649
+      expected-commit: 5254154b4d361a40eb8ba938d7989e53b54fd1b7
 
   - name: Prepare Caddyfile
     runs: |
