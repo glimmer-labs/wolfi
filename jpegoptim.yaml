@@ -1,6 +1,6 @@
 package:
   name: jpegoptim
-  version: 1.5.6
+  version: "1.5.7"
   epoch: 0
   description: jpegoptim - utility to optimize/compress JPEG files
   copyright:
@@ -18,7 +18,7 @@ pipeline:
     with:
       repository: https://github.com/tjko/jpegoptim
       tag: v${{package.version}}
-      expected-commit: d0c79a8eb4cac61d1d4797ad93d8a49ffdb1ec29
+      expected-commit: 551d7830f7cb87d885eb1eec07942185eca459b7
 
   - uses: autoconf/configure
 
