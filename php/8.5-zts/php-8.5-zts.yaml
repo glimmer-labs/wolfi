@@ -1,6 +1,6 @@
 package:
   name: php-8.5-zts
-  version: "8.5.13"
+  version: "8.5.14"
   epoch: 0
   description: "the PHP programming language with Zend Thread Safety (ZTS) enabled"
   copyright:
@@ -67,7 +67,7 @@ pipeline:
     with:
       repository: https://github.com/php/php-src
       tag: php-${{package.version}}
-      expected-commit: 2e5288267a4e5e3235abb5f356cc6d2be02c2740
+      expected-commit: 190cfe4561e2cb241c255bb77e81eb51312faf2b
 
   # https://gitlab.alpinelinux.org/alpine/aports/-/blob/master/community/php85/install-pear.patch
   - uses: patch
