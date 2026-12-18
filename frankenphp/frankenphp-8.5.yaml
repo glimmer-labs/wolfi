@@ -1,6 +1,6 @@
 package:
   name: frankenphp-8.5
-  version: "1.14.1"
+  version: "1.14.2"
   epoch: 0
   description: "The Modern PHP App Server, written in Go"
   copyright:
@@ -10,8 +10,8 @@ package:
       - frankenphp=${{package.full-version}}
     runtime:
       - libwatcher-c
-      - php-8.5-zts-dev=~8.5.13
-      - php-8.5-zts=~8.5.13
+      - php-8.5-zts-dev=~8.5.14
+      - php-8.5-zts=~8.5.14
 
 environment:
   contents:
@@ -20,13 +20,12 @@ environment:
       - brotli-dev
       - build-base
       - busybox
-      - caddy-src
       - go
       - libwatcher-c-dev
       - libxml2-dev
       - pcre2-dev
-      - php-8.5-zts-dev=~8.5.13
-      - php-8.5-zts=~8.5.13
+      - php-8.5-zts-dev=~8.5.14
+      - php-8.5-zts=~8.5.14
       - readline-dev
       - sqlite-dev
       - xcaddy
@@ -36,7 +35,7 @@ pipeline:
     with:
       repository: https://github.com/php/frankenphp
       tag: "v${{package.version}}"
-      expected-commit: 5254154b4d361a40eb8ba938d7989e53b54fd1b7
+      expected-commit: 8a98937b7884166142b1afa02639fc14145cc34e
 
   - name: Prepare Caddyfile
     runs: |
