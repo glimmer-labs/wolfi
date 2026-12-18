@@ -83,5 +83,8 @@ test:
 
 update:
   enabled: true
+  # PHP 8.1 support was dropped in mongodb 2.6; stay on the 2.5.x line
+  ignore-regex-patterns:
+    - ^(?!v?2\.5\.)
   github:
     identifier: mongodb/mongo-php-driver
