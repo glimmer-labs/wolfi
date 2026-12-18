@@ -36,6 +36,11 @@ pipeline:
       tag: "v${{package.version}}"
       expected-commit: 864072a0e8fa8d703a1bbd23a1f05402bf433229
 
+  # GCC 16 aarch64: avoid fortified always_inline memcpy inside target("arch=armv8-a+crc")
+  - uses: patch
+    with:
+      patches: fix-aarch64-crc32c.patch
+
   - name: Prepare build
     runs: phpize
 
