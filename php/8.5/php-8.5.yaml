@@ -1,6 +1,6 @@
 package:
   name: php-8.5
-  version: "8.5.13"
+  version: "8.5.14"
   epoch: 100 # Start epoch at 100 to have higher priority than wolfi/os
   description: "the PHP programming language"
   copyright:
@@ -69,7 +69,7 @@ pipeline:
     with:
       repository: https://github.com/php/php-src
       tag: php-${{package.version}}
-      expected-commit: 2e5288267a4e5e3235abb5f356cc6d2be02c2740
+      expected-commit: 190cfe4561e2cb241c255bb77e81eb51312faf2b
 
   # https://gitlab.alpinelinux.org/alpine/aports/-/blob/master/community/php84/install-pear.patch
   - uses: patch
