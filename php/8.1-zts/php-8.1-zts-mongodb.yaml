@@ -1,6 +1,6 @@
 package:
   name: php-8.1-zts-mongodb
-  version: "2.6.0"
+  version: "2.5.11"
   epoch: 0
   description: "PHP ${{vars.phpMM}} MongoDB driver"
   copyright:
@@ -40,7 +40,7 @@ pipeline:
     with:
       repository: https://github.com/mongodb/mongo-php-driver
       tag: ${{package.version}}
-      expected-commit: a92c8dddc409f9c314eb6fe7f744466eeb8807b3
+      expected-commit: 3ea931373e7914766ac0a602aa6206390d58fefb
 
   - runs: git submodule update --init
 
