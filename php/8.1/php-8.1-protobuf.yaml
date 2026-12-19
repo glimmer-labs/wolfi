@@ -1,6 +1,6 @@
 package:
   name: php-8.1-protobuf
-  version: "5.37.0"
+  version: "5.37.1"
   epoch: 100 # Start epoch at 100 to have higher priority than wolfi/os
   description: "Protocol Buffers - Google's data interchange format"
   copyright:
@@ -31,7 +31,7 @@ pipeline:
   - uses: fetch
     with:
       uri: https://pecl.php.net/get/protobuf-${{package.version}}.tgz
-      expected-sha512: 3a83b253558b9df7582eeebc85f86a54cfe999061a00432fea2d37079b03d5061a3144235edd9a177bca9dbf32f9f88e496730d1b791dc3e2761c90466865ca7
+      expected-sha512: 4f60b87a3834f16e79fb7d5550ee130fad3b28a2ea0dd72381913e9036b7a117526b2d07db21e675453f3e4cb60014204306d583a7cec072a2df857023f5571b
 
   - name: Prepare build
     runs: phpize
