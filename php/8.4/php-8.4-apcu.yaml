@@ -1,6 +1,6 @@
 package:
   name: php-8.4-apcu
-  version: "5.1.28"
+  version: "5.2.0"
   epoch: 100 # Start epoch at 100 to have higher priority than wolfi/os
   description: "PHP extension for User Cache"
   copyright:
@@ -31,7 +31,7 @@ pipeline:
     with:
       repository: https://github.com/krakjoe/apcu
       tag: "v${{package.version}}"
-      expected-commit: 819fce90c469a5666b1706036cd66120af419f1f
+      expected-commit: 95766e98239ef8353e6d39436e6ac0206e0d61dd
 
   - name: Prepare build
     runs: phpize
