@@ -15,6 +15,9 @@ concurrency:
 
 env:
   RETENTION_DAYS: "180"
+  # Keep only the newest patch release within each major.minor line for matching packages,
+  # even while the normal retention window still applies.
+  LATEST_PATCH_ONLY_REGEX: '^php-[0-9]+\.[0-9]+(-zts)?-ddtrace(?:-.+)?$'
 
 jobs:
   prune:
@@ -66,6 +69,7 @@ jobs:
               --index "${{ matrix.arch }}/APKINDEX.tar.gz" \
               --output-dir "." \
               --keep-days "$RETENTION_DAYS" \
+              --latest-patch-only-regex "$LATEST_PATCH_ONLY_REGEX" \
               --arch "${{ matrix.arch }}"
 
           if [[ ! -s "./delete.txt" ]]; then
@@ -101,7 +105,7 @@ jobs:
           {
             echo "# Glimmer Labs Package Removal List - ${month} ${year}"
             echo
-            echo "The following packages have been removed from the package index because newer versions have been available for more than **6 months**."
+            echo "The following packages have been removed from the package index because newer versions have been available for more than **6 months**, or because a newer patch release within the same major.minor line has superseded them."
             echo
             echo "This cleanup is performed automatically each month."
             echo
