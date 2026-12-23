@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import io
 import json
+import re
 import subprocess
 import sys
 import tarfile
@@ -30,6 +31,16 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--keep-days", type=int, default=180, help="Keep packages newer than this many days")
     parser.add_argument("--arch", required=True, help="Architecture name for logging")
     parser.add_argument("--now", type=int, default=None, help="Override current Unix timestamp")
+    parser.add_argument(
+        "--latest-patch-only-regex",
+        action="append",
+        default=[],
+        metavar="REGEX",
+        help=(
+            "For package names matching REGEX, keep only the newest patch release in each "
+            "major.minor line regardless of --keep-days (repeatable)"
+        ),
+    )
     return parser.parse_args()
 
 
@@ -103,22 +114,51 @@ def apk_version_compare(left: str, right: str) -> int:
     return 0
 
 
+def is_newer_record(candidate: PackageRecord, current: PackageRecord) -> bool:
+    comparison = apk_version_compare(candidate.version, current.version)
+    return comparison > 0 or (comparison == 0 and candidate.timestamp > current.timestamp)
+
+
 def latest_by_name(records: list[PackageRecord]) -> dict[str, PackageRecord]:
     latest: dict[str, PackageRecord] = {}
     for record in records:
         current = latest.get(record.name)
-        if current is None:
-            latest[record.name] = record
-            continue
-
-        comparison = apk_version_compare(record.version, current.version)
-        if comparison > 0 or (comparison == 0 and record.timestamp > current.timestamp):
+        if current is None or is_newer_record(record, current):
             latest[record.name] = record
     return latest
 
 
-def build_plan(records: list[PackageRecord], keep_days: int, now: int | None) -> tuple[list[PackageRecord], list[PackageRecord]]:
+def minor_version_key(record: PackageRecord) -> tuple[int, int]:
+    release = version.parse(record.version).release
+    major = release[0] if len(release) > 0 else 0
+    minor = release[1] if len(release) > 1 else 0
+    return (major, minor)
+
+
+def latest_patch_by_name_minor(
+    records: list[PackageRecord], patterns: list[re.Pattern[str]]
+) -> dict[tuple[str, tuple[int, int]], PackageRecord]:
+    latest: dict[tuple[str, tuple[int, int]], PackageRecord] = {}
+    for record in records:
+        if not any(pattern.search(record.name) for pattern in patterns):
+            continue
+
+        key = (record.name, minor_version_key(record))
+        current = latest.get(key)
+        if current is None or is_newer_record(record, current):
+            latest[key] = record
+    return latest
+
+
+def build_plan(
+    records: list[PackageRecord],
+    keep_days: int,
+    now: int | None,
+    latest_patch_only_patterns: list[re.Pattern[str]] | None = None,
+) -> tuple[list[PackageRecord], list[PackageRecord]]:
     latest = latest_by_name(records)
+    patterns = latest_patch_only_patterns or []
+    latest_patch = latest_patch_by_name_minor(records, patterns)
     now_ts = now if now is not None else int(datetime.now(timezone.utc).timestamp())
     cutoff = now_ts - int(timedelta(days=keep_days).total_seconds())
 
@@ -126,6 +166,11 @@ def build_plan(records: list[PackageRecord], keep_days: int, now: int | None) ->
     delete: list[PackageRecord] = []
 
     for record in records:
+        if patterns and any(pattern.search(record.name) for pattern in patterns):
+            if latest_patch[(record.name, minor_version_key(record))] != record:
+                delete.append(record)
+                continue
+
         is_recent = record.timestamp >= cutoff
         is_latest = latest[record.name] == record
         if is_recent or is_latest:
@@ -174,8 +219,18 @@ def write_purged_index(index_path: Path, keep_records: list[PackageRecord]) -> N
 
 def main() -> int:
     args = parse_args()
+    latest_patch_only_patterns: list[re.Pattern[str]] = []
+    for pattern in args.latest_patch_only_regex:
+        if not pattern:
+            continue
+        try:
+            latest_patch_only_patterns.append(re.compile(pattern))
+        except re.error as exc:
+            print(f"invalid --latest-patch-only-regex {pattern!r}: {exc}", file=sys.stderr)
+            return 2
+
     records = read_index(args.index)
-    keep, delete = build_plan(records, args.keep_days, args.now)
+    keep, delete = build_plan(records, args.keep_days, args.now, latest_patch_only_patterns)
     write_plan(args.output_dir, args.arch, records, keep, delete)
 
     if delete:
