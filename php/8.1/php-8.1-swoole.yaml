@@ -1,7 +1,7 @@
 package:
   name: php-8.1-swoole
-  version: "6.1.14"
-  epoch: 100 # Start epoch at 100 to have higher priority than wolfi/os
+  version: "6.1.15"
+  epoch: 0 # Start epoch at 100 to have higher priority than wolfi/os
   description: "Coroutine-based concurrency library for PHP"
   copyright:
     - license: Apache-2.0
@@ -33,7 +33,7 @@ pipeline:
     with:
       repository: https://github.com/swoole/swoole-src
       tag: "v${{package.version}}"
-      expected-commit: cacbc065616e2929137bbe6e9bc8a4d4a42fd83b
+      expected-commit: 12872dda3d6b30354d0cc76f8b41af63caa64f00
 
   - name: Prepare build
     runs: phpize
