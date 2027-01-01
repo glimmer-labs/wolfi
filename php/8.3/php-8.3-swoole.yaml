@@ -1,6 +1,6 @@
 package:
   name: php-8.3-swoole
-  version: "6.3.2"
+  version: "6.3.3"
   epoch: 100 # Start epoch at 100 to have higher priority than wolfi/os
   description: "Coroutine-based concurrency library for PHP"
   copyright:
@@ -34,7 +34,7 @@ pipeline:
     with:
       repository: https://github.com/swoole/swoole-src
       tag: "v${{package.version}}"
-      expected-commit: 864072a0e8fa8d703a1bbd23a1f05402bf433229
+      expected-commit: 8c4f6ce25a7c853f6f2e6a4b97b5baff56f127bd
 
   # GCC 16 aarch64: avoid fortified always_inline memcpy inside target("arch=armv8-a+crc")
   - uses: patch
