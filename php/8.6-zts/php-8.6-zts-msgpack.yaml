@@ -32,8 +32,6 @@ pipeline:
       # The tag has a msgpack- prefix, but the version does not.
       tag: "v${{package.version}}"
       expected-commit: ff0bd06ae3c796ec7845acf5077453712acccfac
-      cherry-picks: |
-        master/cf19b26b6be9b7b5af10fe469fdcd661615d1acb: fix build with PHP 8.6: unserialize_callback_func is a zend_string
 
   - name: Prepare build
     runs: phpize
